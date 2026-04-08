@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Security+ SY0-701 Practice Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0d0f12;
+    --surface: #13161b;
+    --surface2: #1a1e25;
+    --border: #2a2f3a;
+    --border2: #3a4050;
+    --text: #e8eaf0;
+    --muted: #6b7280;
+    --accent: #4ade80;
+    --accent-dim: #16a34a22;
+    --danger: #f87171;
+    --danger-dim: #dc262622;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'IBM Plex Sans', sans-serif;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 660px;
+  }
+
+  header {
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+
+  h1 {
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* Setup */
+  .setup-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  select {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    padding: 10px 14px;
+    margin-bottom: 1rem;
+    appearance: none;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  select:focus { border-color: var(--accent); }
+
+  .btn-primary {
+    display: block;
+    width: 100%;
+    background: var(--accent);
+    color: #051a0c;
+    border: none;
+    border-radius: 6px;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    padding: 12px;
+    cursor: pointer;
+    transition: opacity 0.15s, transform 0.1s;
+  }
+  .btn-primary:hover { opacity: 0.88; }
+  .btn-primary:active { transform: scale(0.99); }
+
+  /* Quiz screen */
+  .meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .domain-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    background: var(--accent-dim);
+    border: 1px solid #16a34a44;
+    border-radius: 4px;
+    padding: 3px 10px;
+  }
+
+  .score-tag {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .score-tag span {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .question-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    min-height: 90px;
+  }
+
+  .q-number {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.6rem;
+  }
+
+  .q-text {
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.65;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 1rem;
+  }
+
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.12s, background 0.12s;
+    width: 100%;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--border2);
+    background: var(--surface2);
+  }
+  .opt-btn:disabled { cursor: default; }
+
+  .opt-letter {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    min-width: 18px;
+    padding-top: 1px;
+    flex-shrink: 0;
+  }
+
+  .opt-btn.correct {
+    border-color: var(--accent);
+    background: var(--accent-dim);
+  }
+  .opt-btn.correct .opt-letter { color: var(--accent); }
+
+  .opt-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger-dim);
+  }
+  .opt-btn.wrong .opt-letter { color: var(--danger); }
+
+  .feedback {
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    font-size: 13px;
+    line-height: 1.65;
+    margin-bottom: 1rem;
+    border: 1px solid transparent;
+  }
+  .feedback.correct-fb {
+    background: var(--accent-dim);
+    border-color: #16a34a44;
+    color: #86efac;
+  }
+  .feedback.wrong-fb {
+    background: var(--danger-dim);
+    border-color: #dc262644;
+    color: #fca5a5;
+  }
+  .feedback strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 12px;
+    font-family: var(--mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .action-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .btn-next {
+    flex: 1;
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    padding: 11px;
+    cursor: pointer;
+    transition: background 0.12s, border-color 0.12s;
+  }
+  .btn-next:hover { background: #22262f; border-color: #4a5060; }
+
+  .btn-reset {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    padding: 11px 16px;
+    cursor: pointer;
+    transition: color 0.12s, border-color 0.12s;
+  }
+  .btn-reset:hover { color: var(--text); border-color: var(--border2); }
+
+  .loading {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+  }
+
+  .loading::after {
+    content: '';
+    display: inline-block;
+    animation: dots 1.2s infinite;
+  }
+  @keyframes dots {
+    0%   { content: '.'; }
+    33%  { content: '..'; }
+    66%  { content: '...'; }
+    100% { content: ''; }
+  }
+
+  footer {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+    font-family: var(--mono);
+    letter-spacing: 0.04em;
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="eyebrow">Practice Tool</div>
+    <h1>Security+ SY0-701</h1>
+    <p class="subtitle">AI-generated questions · Instant explanations · All 5 domains</p>
+  </header>
+
+  <!-- Setup -->
+  <div id="setup-screen">
+    <p class="setup-label">Select domain</p>
+    <select id="domain-select">
+      <option value="all">All domains — random mix</option>
+      <option value="threats">Domain 1 — General security concepts</option>
+      <option value="vulnerabilities">Domain 2 — Threats, vulnerabilities & mitigations</option>
+      <option value="architecture">Domain 3 — Security architecture</option>
+      <option value="operations">Domain 4 — Security operations</option>
+      <option value="governance">Domain 5 — Security program management & governance</option>
+    </select>
+    <button class="btn-primary" onclick="startQuiz()">Start quiz →</button>
+  </div>
+
+  <!-- Quiz -->
+  <div id="quiz-screen" class="hidden">
+    <div class="meta-row">
+      <span class="domain-tag" id="domain-label"></span>
+      <span class="score-tag">Score: <span id="score-val">0 / 0</span></span>
+    </div>
+
+    <div id="loading-box" class="loading">Generating question</div>
+
+    <div id="question-wrap" class="hidden">
+      <div class="question-card">
+        <div class="q-number" id="q-number">Q1</div>
+        <div class="q-text" id="q-text"></div>
+      </div>
+
+      <div class="options" id="options-box"></div>
+
+      <div id="feedback-box" class="feedback hidden"></div>
+
+      <div class="action-row">
+        <button class="btn-next hidden" id="next-btn" onclick="loadQuestion()">Next question →</button>
+        <button class="btn-reset" onclick="resetQuiz()">Restart</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>Powered by Claude · Questions generated fresh each session</footer>
+</div>
+
+<script>
+const API = "https://api.anthropic.com/v1/messages";
+let correct = 0, total = 0, qCount = 0, answered = false, selectedDomain = 'all', currentCorrect = null;
+
+const domainLabels = {
+  all: 'Mixed domains',
+  threats: 'Domain 1 — General concepts',
+  vulnerabilities: 'Domain 2 — Threats & vulns',
+  architecture: 'Domain 3 — Architecture',
+  operations: 'Domain 4 — Operations',
+  governance: 'Domain 5 — Governance'
+};
+
+const domainPrompts = {
+  all: 'any domain from the CompTIA Security+ SY0-701 exam (mix of all 5 domains randomly)',
+  threats: 'Domain 1.0: General Security Concepts — cryptography, PKI, hashing, authentication methods, security controls, non-repudiation',
+  vulnerabilities: 'Domain 2.0: Threats, Vulnerabilities & Mitigations — malware types, social engineering, application attacks, network attacks, vulnerability scanning, threat intelligence',
+  architecture: 'Domain 3.0: Security Architecture — cloud security models, network segmentation, zero trust, virtualization, SASE, infrastructure security',
+  operations: 'Domain 4.0: Security Operations — identity & access management, endpoint security, incident response, digital forensics, SIEM, logging & monitoring',
+  governance: 'Domain 5.0: Security Program Management & Governance — risk management frameworks, compliance regulations, security policies, privacy laws, audits, third-party risk'
+};
+
+function startQuiz() {
+  selectedDomain = document.getElementById('domain-select').value;
+  document.getElementById('setup-screen').classList.add('hidden');
+  const qs = document.getElementById('quiz-screen');
+  qs.classList.remove('hidden');
+  document.getElementById('domain-label').textContent = domainLabels[selectedDomain];
+  loadQuestion();
+}
+
+function resetQuiz() {
+  correct = 0; total = 0; qCount = 0;
+  document.getElementById('score-val').textContent = '0 / 0';
+  document.getElementById('quiz-screen').classList.add('hidden');
+  document.getElementById('setup-screen').classList.remove('hidden');
+}
+
+async function loadQuestion() {
+  answered = false;
+  qCount++;
+  document.getElementById('loading-box').classList.remove('hidden');
+  document.getElementById('question-wrap').classList.add('hidden');
+  document.getElementById('next-btn').classList.add('hidden');
+  document.getElementById('feedback-box').classList.add('hidden');
+
+  const prompt = `You are a CompTIA Security+ SY0-701 exam question generator.
+
+Generate ONE realistic, exam-level multiple-choice question from ${domainPrompts[selectedDomain]}.
+
+Rules:
+- Difficulty should reflect the actual exam (not trivial definitions)
+- Provide exactly 4 options labeled A, B, C, D
+- Only one option is correct
+- Explain clearly why the correct answer is right and briefly why each distractor is wrong
+- Avoid common basic questions — go for scenario-based or applied knowledge
+
+Respond ONLY with valid JSON, no markdown fences, no preamble:
+{"question":"...","options":{"A":"...","B":"...","C":"...","D":"..."},"correct":"A","explanation":"..."}`;
+
+  try {
+    const res = await fetch(API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1000,
+        messages: [{ role: "user", content: prompt }]
+      })
+    });
+    const data = await res.json();
+    const raw = data.content.map(i => i.text || '').join('').replace(/```json|```/g,'').trim();
+    const q = JSON.parse(raw);
+    renderQuestion(q);
+  } catch(e) {
+    document.getElementById('loading-box').classList.add('hidden');
+    document.getElementById('question-wrap').classList.remove('hidden');
+    document.getElementById('q-text').textContent = 'Could not load question. Check your connection and try again.';
+    document.getElementById('options-box').innerHTML = '';
+    document.getElementById('next-btn').classList.remove('hidden');
+  }
+}
+
+function renderQuestion(q) {
+  currentCorrect = q.correct;
+  document.getElementById('loading-box').classList.add('hidden');
+  document.getElementById('question-wrap').classList.remove('hidden');
+  document.getElementById('q-number').textContent = `Q${qCount}`;
+  document.getElementById('q-text').textContent = q.question;
+
+  const box = document.getElementById('options-box');
+  box.innerHTML = '';
+  ['A','B','C','D'].forEach(letter => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.dataset.letter = letter;
+    btn.innerHTML = `<span class="opt-letter">${letter}</span><span>${q.options[letter]}</span>`;
+    btn.onclick = () => selectAnswer(letter, q);
+    box.appendChild(btn);
+  });
+}
+
+function selectAnswer(letter, q) {
+  if (answered) return;
+  answered = true;
+  total++;
+
+  const isCorrect = letter === currentCorrect;
+  if (isCorrect) correct++;
+  document.getElementById('score-val').textContent = `${correct} / ${total}`;
+
+  document.querySelectorAll('.opt-btn').forEach(b => {
+    b.disabled = true;
+    if (b.dataset.letter === currentCorrect) b.classList.add('correct');
+    else if (b.dataset.letter === letter && !isCorrect) b.classList.add('wrong');
+  });
+
+  const fb = document.getElementById('feedback-box');
+  fb.classList.remove('hidden', 'correct-fb', 'wrong-fb');
+  fb.classList.add(isCorrect ? 'correct-fb' : 'wrong-fb');
+  fb.innerHTML = `<strong>${isCorrect ? '✓ Correct' : '✗ Incorrect'}</strong>${q.explanation}`;
+
+  document.getElementById('next-btn').classList.remove('hidden');
+}
+</script>
+</body>
+</html>
