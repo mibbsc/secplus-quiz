@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Security+ SY0-701 — Performance-Based Questions</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0d0f12;
+    --surface: #13161b;
+    --surface2: #1a1e25;
+    --border: #2a2f3a;
+    --border2: #3a4050;
+    --text: #e8eaf0;
+    --muted: #6b7280;
+    --accent: #4ade80;
+    --accent-dim: #16a34a22;
+    --accent-border: #16a34a55;
+    --danger: #f87171;
+    --danger-dim: #dc262622;
+    --danger-border: #dc262655;
+    --info: #60a5fa;
+    --info-dim: #2563eb22;
+    --info-border: #2563eb55;
+    --warn: #fbbf24;
+    --warn-dim: #d9770622;
+    --warn-border: #d9770655;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'IBM Plex Sans', sans-serif;
+  }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 2rem 1rem 4rem;
+  }
+  .container { width: 100%; max-width: 700px; }
+
+  header {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+  }
+  h1 { font-size: 22px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 0.3rem; }
+  .subtitle { font-size: 13px; color: var(--muted); }
+
+  /* Setup */
+  .setup-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+  .type-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 1.25rem;
+  }
+  .type-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 12px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    text-align: center;
+  }
+  .type-card:hover { border-color: var(--border2); background: var(--surface2); }
+  .type-card.selected { border-color: var(--accent); background: var(--accent-dim); }
+  .type-icon { font-size: 20px; margin-bottom: 6px; }
+  .type-name { font-size: 12px; font-weight: 500; color: var(--text); margin-bottom: 3px; }
+  .type-desc { font-size: 11px; color: var(--muted); line-height: 1.4; }
+  .type-card.selected .type-name { color: var(--accent); }
+
+  .btn-primary {
+    display: block; width: 100%;
+    background: var(--accent); color: #051a0c;
+    border: none; border-radius: 6px;
+    font-family: var(--mono); font-size: 13px; font-weight: 500; letter-spacing: 0.04em;
+    padding: 12px; cursor: pointer;
+    transition: opacity 0.15s, transform 0.1s;
+  }
+  .btn-primary:hover { opacity: 0.88; }
+  .btn-primary:active { transform: scale(0.99); }
+  .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* Quiz header */
+  .quiz-meta {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 1.25rem; flex-wrap: wrap; gap: 8px;
+  }
+  .type-tag {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em;
+    color: var(--info); background: var(--info-dim);
+    border: 1px solid var(--info-border);
+    border-radius: 4px; padding: 3px 10px;
+  }
+  .score-tag { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .score-tag span { color: var(--text); font-weight: 500; }
+
+  /* Scenario card */
+  .scenario-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 1.25rem; margin-bottom: 1rem;
+  }
+  .scenario-label {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 0.6rem;
+  }
+  .scenario-text { font-size: 14px; color: var(--text); line-height: 1.7; }
+
+  .question-text {
+    font-size: 15px; color: var(--text); line-height: 1.65;
+    margin-bottom: 1rem; font-weight: 400;
+  }
+
+  /* Drag and drop */
+  .dnd-wrapper {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    margin-bottom: 1rem;
+  }
+  .dnd-bank {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 12px; min-height: 120px;
+  }
+  .dnd-zone {
+    background: var(--surface); border: 1px dashed var(--border2);
+    border-radius: 8px; padding: 12px; min-height: 120px;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .dnd-zone.drag-over { border-color: var(--accent); background: var(--accent-dim); }
+  .dnd-section-label {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 8px;
+  }
+  .dnd-category-label {
+    font-size: 12px; font-weight: 500; color: var(--info);
+    margin-bottom: 8px; padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  .dnd-item {
+    background: var(--surface2); border: 1px solid var(--border2);
+    border-radius: 6px; padding: 7px 10px;
+    font-size: 13px; color: var(--text);
+    cursor: grab; margin-bottom: 6px;
+    transition: border-color 0.12s, transform 0.1s;
+    user-select: none;
+  }
+  .dnd-item:hover { border-color: var(--accent); transform: translateX(2px); }
+  .dnd-item:active { cursor: grabbing; }
+  .dnd-item.dragging { opacity: 0.4; }
+  .drop-zones { display: flex; flex-direction: column; gap: 8px; }
+
+  /* Fill in blank */
+  .fitb-text {
+    font-size: 15px; line-height: 2.2; color: var(--text);
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 1.25rem; margin-bottom: 1rem;
+  }
+  .blank-input {
+    display: inline-block;
+    background: var(--surface2); border: none;
+    border-bottom: 2px solid var(--accent);
+    color: var(--accent); font-family: var(--mono); font-size: 13px;
+    padding: 2px 8px; width: 160px;
+    outline: none; transition: border-color 0.15s;
+    vertical-align: middle;
+  }
+  .blank-input:focus { border-bottom-color: var(--info); }
+  .blank-input.correct { border-bottom-color: var(--accent); color: var(--accent); }
+  .blank-input.wrong { border-bottom-color: var(--danger); color: var(--danger); }
+
+  /* Scenario multi-Q */
+  .sub-question {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 1rem 1.25rem; margin-bottom: 8px;
+  }
+  .sub-q-text { font-size: 14px; color: var(--text); margin-bottom: 10px; line-height: 1.6; }
+  .opt-btn {
+    display: flex; align-items: flex-start; gap: 10px;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 6px; padding: 9px 12px;
+    color: var(--text); font-family: var(--sans); font-size: 13px;
+    line-height: 1.5; text-align: left; cursor: pointer;
+    transition: border-color 0.12s, background 0.12s;
+    width: 100%; margin-bottom: 6px;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--border2); background: var(--surface); }
+  .opt-btn:disabled { cursor: default; }
+  .opt-letter { font-family: var(--mono); font-size: 11px; color: var(--muted); min-width: 16px; padding-top: 1px; flex-shrink: 0; }
+  .opt-btn.correct { border-color: var(--accent); background: var(--accent-dim); }
+  .opt-btn.correct .opt-letter { color: var(--accent); }
+  .opt-btn.wrong { border-color: var(--danger); background: var(--danger-dim); }
+  .opt-btn.wrong .opt-letter { color: var(--danger); }
+
+  /* Feedback */
+  .feedback {
+    border-radius: 8px; padding: 1rem 1.25rem;
+    font-size: 13px; line-height: 1.7; margin-bottom: 1rem;
+    border: 1px solid transparent;
+  }
+  .feedback.correct-fb { background: var(--accent-dim); border-color: var(--accent-border); color: #86efac; }
+  .feedback.wrong-fb { background: var(--danger-dim); border-color: var(--danger-border); color: #fca5a5; }
+  .feedback.partial-fb { background: var(--warn-dim); border-color: var(--warn-border); color: #fde68a; }
+  .feedback strong { display: block; margin-bottom: 4px; font-size: 11px; font-family: var(--mono); letter-spacing: 0.06em; text-transform: uppercase; }
+
+  /* Action row */
+  .action-row { display: flex; gap: 8px; align-items: center; }
+  .btn-next {
+    flex: 1; background: var(--surface2); border: 1px solid var(--border2);
+    border-radius: 6px; color: var(--text);
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em;
+    padding: 11px; cursor: pointer; transition: background 0.12s;
+  }
+  .btn-next:hover { background: #22262f; }
+  .btn-submit {
+    flex: 1; background: var(--info-dim); border: 1px solid var(--info-border);
+    border-radius: 6px; color: var(--info);
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em;
+    padding: 11px; cursor: pointer; transition: background 0.12s;
+  }
+  .btn-submit:hover { background: #2563eb33; }
+  .btn-reset {
+    background: transparent; border: 1px solid var(--border);
+    border-radius: 6px; color: var(--muted);
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em;
+    padding: 11px 16px; cursor: pointer; transition: color 0.12s;
+  }
+  .btn-reset:hover { color: var(--text); border-color: var(--border2); }
+
+  .loading {
+    text-align: center; padding: 3rem 1rem;
+    color: var(--muted); font-family: var(--mono); font-size: 13px; letter-spacing: 0.04em;
+  }
+  .loading::after { content: ''; display: inline-block; animation: dots 1.2s infinite; }
+  @keyframes dots { 0%{content:'.'} 33%{content:'..'} 66%{content:'...'} 100%{content:''} }
+
+  footer {
+    margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+    font-size: 12px; color: var(--muted); text-align: center;
+    font-family: var(--mono); letter-spacing: 0.04em;
+  }
+  .hidden { display: none !important; }
+
+  @media (max-width: 500px) {
+    .dnd-wrapper { grid-template-columns: 1fr; }
+    .type-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="eyebrow">Performance-Based Practice</div>
+    <h1>Security+ SY0-701</h1>
+    <p class="subtitle">Drag-and-drop · Scenario-based · Fill in the blank</p>
+  </header>
+
+  <!-- Setup -->
+  <div id="setup-screen">
+    <p class="setup-label">Choose question type</p>
+    <div class="type-grid">
+      <div class="type-card" onclick="selectType('dnd')" id="card-dnd">
+        <div class="type-icon">⇄</div>
+        <div class="type-name">Drag & Drop</div>
+        <div class="type-desc">Match terms to the correct categories</div>
+      </div>
+      <div class="type-card" onclick="selectType('scenario')" id="card-scenario">
+        <div class="type-icon">⊞</div>
+        <div class="type-name">Scenario</div>
+        <div class="type-desc">Read a situation, answer multi-part questions</div>
+      </div>
+      <div class="type-card" onclick="selectType('fitb')" id="card-fitb">
+        <div class="type-icon">▭</div>
+        <div class="type-name">Fill in Blank</div>
+        <div class="type-desc">Complete commands or technical statements</div>
+      </div>
+    </div>
+    <button class="btn-primary" id="start-btn" onclick="startQuiz()" disabled>Select a type to begin</button>
+  </div>
+
+  <!-- Quiz -->
+  <div id="quiz-screen" class="hidden">
+    <div class="quiz-meta">
+      <span class="type-tag" id="type-label"></span>
+      <span class="score-tag">Score: <span id="score-val">0 / 0</span></span>
+    </div>
+    <div id="loading-box" class="loading">Generating question</div>
+    <div id="question-wrap" class="hidden">
+      <div id="question-area"></div>
+      <div id="feedback-box" class="feedback hidden"></div>
+      <div class="action-row">
+        <button class="btn-submit hidden" id="submit-btn" onclick="submitAnswer()">Check answer →</button>
+        <button class="btn-next hidden" id="next-btn" onclick="loadQuestion()">Next question →</button>
+        <button class="btn-reset" onclick="resetQuiz()">Restart</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>Powered by Claude · Questions generated fresh each session</footer>
+</div>
+
+<script>
+const API = "https://api.anthropic.com/v1/messages";
+let correct = 0, total = 0, selectedType = null, currentQ = null, answered = false;
+let dragSrc = null;
+
+const typeLabels = { dnd: 'Drag & drop', scenario: 'Scenario-based', fitb: 'Fill in the blank' };
+
+function selectType(t) {
+  selectedType = t;
+  document.querySelectorAll('.type-card').forEach(c => c.classList.remove('selected'));
+  document.getElementById('card-' + t).classList.add('selected');
+  const btn = document.getElementById('start-btn');
+  btn.disabled = false;
+  btn.textContent = 'Start ' + typeLabels[t] + ' questions →';
+}
+
+function startQuiz() {
+  if (!selectedType) return;
+  document.getElementById('setup-screen').classList.add('hidden');
+  document.getElementById('quiz-screen').classList.remove('hidden');
+  document.getElementById('type-label').textContent = typeLabels[selectedType];
+  loadQuestion();
+}
+
+function resetQuiz() {
+  correct = 0; total = 0; selectedType = null;
+  document.getElementById('score-val').textContent = '0 / 0';
+  document.getElementById('quiz-screen').classList.add('hidden');
+  document.getElementById('setup-screen').classList.remove('hidden');
+  document.querySelectorAll('.type-card').forEach(c => c.classList.remove('selected'));
+  const btn = document.getElementById('start-btn');
+  btn.disabled = true;
+  btn.textContent = 'Select a type to begin';
+}
+
+function showLoading() {
+  answered = false;
+  document.getElementById('loading-box').classList.remove('hidden');
+  document.getElementById('question-wrap').classList.add('hidden');
+  document.getElementById('feedback-box').classList.add('hidden');
+  document.getElementById('submit-btn').classList.add('hidden');
+  document.getElementById('next-btn').classList.add('hidden');
+}
+
+async function loadQuestion() {
+  showLoading();
+  const prompts = {
+    dnd: `You are a CompTIA Security+ SY0-701 exam PBQ generator.
+
+Create a drag-and-drop matching question where the user must categorize security terms into exactly 2 categories.
+
+Rules:
+- Choose a meaningful security concept with two contrasting categories (e.g. "Symmetric vs Asymmetric encryption", "Authentication vs Authorization controls", "Network-based vs Host-based attacks")
+- Provide exactly 6 items total: 3 belong to category A, 3 belong to category B
+- Items should require real knowledge to categorize correctly (not obvious)
+- Include a brief scenario or instruction (1-2 sentences) explaining the task
+
+Respond ONLY with valid JSON, no markdown:
+{
+  "instruction": "Drag each item into the correct category.",
+  "scenario": "A security analyst is reviewing controls...",
+  "categoryA": "Category Name A",
+  "categoryB": "Category Name B",
+  "itemsA": ["item1", "item2", "item3"],
+  "itemsB": ["item4", "item5", "item6"],
+  "explanation": "Explanation of why each item belongs where it does."
+}`,
+
+    scenario: `You are a CompTIA Security+ SY0-701 exam PBQ generator.
+
+Create a realistic scenario-based question with a short situation and 3 multiple-choice sub-questions.
+
+Rules:
+- Write a realistic workplace security scenario (2-3 sentences, specific and technical)
+- Create 3 sub-questions that require applying the scenario context, not just recalling definitions
+- Each sub-question has 4 options (A-D), only one correct
+- Questions should build on each other or explore different aspects of the scenario
+
+Respond ONLY with valid JSON, no markdown:
+{
+  "scenario": "During a routine audit at Acme Corp...",
+  "questions": [
+    {
+      "text": "What should the analyst do first?",
+      "options": {"A": "...", "B": "...", "C": "...", "D": "..."},
+      "correct": "B",
+      "explanation": "..."
+    },
+    {
+      "text": "...",
+      "options": {"A": "...", "B": "...", "C": "...", "D": "..."},
+      "correct": "A",
+      "explanation": "..."
+    },
+    {
+      "text": "...",
+      "options": {"A": "...", "B": "...", "C": "...", "D": "..."},
+      "correct": "C",
+      "explanation": "..."
+    }
+  ]
+}`,
+
+    fitb: `You are a CompTIA Security+ SY0-701 exam PBQ generator.
+
+Create a fill-in-the-blank question involving a security command, configuration, or technical statement with exactly 3 blanks.
+
+Rules:
+- Use realistic CLI commands (nmap, openssl, iptables, netstat, tcpdump, etc.) OR a technical policy/config statement
+- Each blank should require specific technical knowledge to fill in
+- Blanks should be key flags, values, or terms — not filler words
+- Provide the complete correct answers and a clear explanation
+
+Respond ONLY with valid JSON, no markdown:
+{
+  "instruction": "Complete the following command used to...",
+  "template": "The text with ___BLANK1___ and ___BLANK2___ and ___BLANK3___ placeholders",
+  "blanks": ["correct answer 1", "correct answer 2", "correct answer 3"],
+  "explanation": "Explanation of what the command does and why each value is correct."
+}`
+  };
+
+  try {
+    const res = await fetch(API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1500,
+        messages: [{ role: "user", content: prompts[selectedType] }]
+      })
+    });
+    const data = await res.json();
+    const raw = data.content.map(i => i.text || '').join('').replace(/```json|```/g,'').trim();
+    currentQ = JSON.parse(raw);
+    document.getElementById('loading-box').classList.add('hidden');
+    document.getElementById('question-wrap').classList.remove('hidden');
+    if (selectedType === 'dnd') renderDnD(currentQ);
+    else if (selectedType === 'scenario') renderScenario(currentQ);
+    else if (selectedType === 'fitb') renderFitb(currentQ);
+  } catch(e) {
+    document.getElementById('loading-box').classList.add('hidden');
+    document.getElementById('question-wrap').classList.remove('hidden');
+    document.getElementById('question-area').innerHTML = '<p style="color:var(--danger);font-size:14px;">Could not generate question. Please try again.</p>';
+    document.getElementById('next-btn').classList.remove('hidden');
+  }
+}
+
+/* ── DRAG AND DROP ── */
+function renderDnD(q) {
+  const allItems = shuffle([...q.itemsA.map(i => ({text:i,cat:'A'})), ...q.itemsB.map(i => ({text:i,cat:'B'}))]);
+  const html = `
+    <div class="scenario-card">
+      <div class="scenario-label">Instructions</div>
+      <div class="scenario-text">${q.instruction} ${q.scenario}</div>
+    </div>
+    <div class="dnd-wrapper">
+      <div>
+        <div class="dnd-bank" id="bank">
+          <div class="dnd-section-label">Items — drag to categorize</div>
+          ${allItems.map(item => `<div class="dnd-item" draggable="true" data-item="${escHtml(item.text)}" data-correct="${item.cat}">${escHtml(item.text)}</div>`).join('')}
+        </div>
+      </div>
+      <div class="drop-zones">
+        <div class="dnd-zone" id="zone-A" data-zone="A">
+          <div class="dnd-category-label">${escHtml(q.categoryA)}</div>
+        </div>
+        <div class="dnd-zone" id="zone-B" data-zone="B">
+          <div class="dnd-category-label">${escHtml(q.categoryB)}</div>
+        </div>
+      </div>
+    </div>`;
+  document.getElementById('question-area').innerHTML = html;
+  setupDragDrop();
+  document.getElementById('submit-btn').classList.remove('hidden');
+  document.getElementById('submit-btn').textContent = 'Check answer →';
+}
+
+function setupDragDrop() {
+  document.querySelectorAll('.dnd-item').forEach(item => {
+    item.addEventListener('dragstart', e => {
+      dragSrc = item;
+      item.classList.add('dragging');
+      e.dataTransfer.effectAllowed = 'move';
+    });
+    item.addEventListener('dragend', () => item.classList.remove('dragging'));
+  });
+  document.querySelectorAll('.dnd-zone, #bank').forEach(zone => {
+    zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('drag-over'); });
+    zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+    zone.addEventListener('drop', e => {
+      e.preventDefault();
+      zone.classList.remove('drag-over');
+      if (dragSrc && dragSrc !== zone) {
+        zone.appendChild(dragSrc);
+        dragSrc = null;
+      }
+    });
+  });
+}
+
+function submitDnD() {
+  const items = document.querySelectorAll('.dnd-item');
+  let correctCount = 0;
+  items.forEach(item => {
+    const parent = item.closest('[data-zone]');
+    const zone = parent ? parent.dataset.zone : null;
+    const correct = item.dataset.correct;
+    if (zone === correct) {
+      item.style.borderColor = 'var(--accent)';
+      item.style.color = 'var(--accent)';
+      correctCount++;
+    } else {
+      item.style.borderColor = 'var(--danger)';
+      item.style.color = 'var(--danger)';
+    }
+    item.draggable = false;
+    item.style.cursor = 'default';
+  });
+  total++;
+  const allCorrect = correctCount === items.length;
+  if (allCorrect) correct++;
+  document.getElementById('score-val').textContent = `${correct} / ${total}`;
+  const fb = document.getElementById('feedback-box');
+  fb.classList.remove('hidden','correct-fb','wrong-fb','partial-fb');
+  if (allCorrect) { fb.classList.add('correct-fb'); fb.innerHTML = `<strong>All correct!</strong>${currentQ.explanation}`; }
+  else if (correctCount >= items.length / 2) { fb.classList.add('partial-fb'); fb.innerHTML = `<strong>${correctCount}/${items.length} correct</strong>${currentQ.explanation}`; }
+  else { fb.classList.add('wrong-fb'); fb.innerHTML = `<strong>${correctCount}/${items.length} correct</strong>${currentQ.explanation}`; }
+  document.getElementById('submit-btn').classList.add('hidden');
+  document.getElementById('next-btn').classList.remove('hidden');
+  answered = true;
+}
+
+/* ── SCENARIO ── */
+function renderScenario(q) {
+  let html = `
+    <div class="scenario-card">
+      <div class="scenario-label">Scenario</div>
+      <div class="scenario-text">${escHtml(q.scenario)}</div>
+    </div>`;
+  q.questions.forEach((sq, i) => {
+    html += `<div class="sub-question" id="subq-${i}">
+      <div class="sub-q-text"><strong style="font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:0.06em;">Q${i+1}</strong><br>${escHtml(sq.text)}</div>
+      ${['A','B','C','D'].map(l => `<button class="opt-btn" data-qi="${i}" data-letter="${l}" onclick="selectScenarioAnswer(${i},'${l}')"><span class="opt-letter">${l}</span><span>${escHtml(sq.options[l])}</span></button>`).join('')}
+    </div>`;
+  });
+  document.getElementById('question-area').innerHTML = html;
+  document.getElementById('submit-btn').classList.add('hidden');
+}
+
+let scenarioAnswers = {};
+function selectScenarioAnswer(qi, letter) {
+  const sq = currentQ.questions[qi];
+  if (scenarioAnswers[qi] !== undefined) return;
+  scenarioAnswers[qi] = letter;
+  document.querySelectorAll(`[data-qi="${qi}"]`).forEach(btn => {
+    btn.disabled = true;
+    if (btn.dataset.letter === sq.correct) btn.classList.add('correct');
+    else if (btn.dataset.letter === letter && letter !== sq.correct) btn.classList.add('wrong');
+  });
+  if (Object.keys(scenarioAnswers).length === currentQ.questions.length) {
+    const correctCount = currentQ.questions.filter((sq,i) => scenarioAnswers[i] === sq.correct).length;
+    total++;
+    if (correctCount === currentQ.questions.length) correct++;
+    document.getElementById('score-val').textContent = `${correct} / ${total}`;
+    const explanations = currentQ.questions.map((sq,i) => `<strong style="font-family:var(--mono);font-size:11px;letter-spacing:0.06em;">Q${i+1}:</strong> ${escHtml(sq.explanation)}`).join('<br><br>');
+    const fb = document.getElementById('feedback-box');
+    fb.classList.remove('hidden','correct-fb','wrong-fb','partial-fb');
+    const cls = correctCount === currentQ.questions.length ? 'correct-fb' : correctCount > 0 ? 'partial-fb' : 'wrong-fb';
+    fb.classList.add(cls);
+    fb.innerHTML = `<strong>${correctCount}/${currentQ.questions.length} correct</strong>${explanations}`;
+    document.getElementById('next-btn').classList.remove('hidden');
+    answered = true;
+    scenarioAnswers = {};
+  }
+}
+
+/* ── FILL IN THE BLANK ── */
+function renderFitb(q) {
+  let template = escHtml(q.template);
+  q.blanks.forEach((_, i) => {
+    template = template.replace(`___BLANK${i+1}___`, `<input class="blank-input" id="blank-${i}" type="text" autocomplete="off" spellcheck="false" placeholder="type here">`);
+  });
+  const html = `
+    <div class="scenario-card">
+      <div class="scenario-label">Instructions</div>
+      <div class="scenario-text">${escHtml(q.instruction)}</div>
+    </div>
+    <div class="fitb-text">${template}</div>`;
+  document.getElementById('question-area').innerHTML = html;
+  document.getElementById('submit-btn').classList.remove('hidden');
+  document.getElementById('submit-btn').textContent = 'Check answer →';
+}
+
+function submitFitb() {
+  let correctCount = 0;
+  currentQ.blanks.forEach((answer, i) => {
+    const input = document.getElementById('blank-' + i);
+    const val = input.value.trim().toLowerCase();
+    const correct = answer.trim().toLowerCase();
+    if (val === correct || val === correct.replace(/^-+/, '') || correct.includes(val) && val.length > 2) {
+      input.classList.add('correct');
+      correctCount++;
+    } else {
+      input.classList.add('wrong');
+      input.value = answer;
+    }
+    input.disabled = true;
+  });
+  total++;
+  if (correctCount === currentQ.blanks.length) correct++;
+  document.getElementById('score-val').textContent = `${correct} / ${total}`;
+  const fb = document.getElementById('feedback-box');
+  fb.classList.remove('hidden','correct-fb','wrong-fb','partial-fb');
+  const cls = correctCount === currentQ.blanks.length ? 'correct-fb' : correctCount > 0 ? 'partial-fb' : 'wrong-fb';
+  fb.classList.add(cls);
+  fb.innerHTML = `<strong>${correctCount}/${currentQ.blanks.length} correct</strong>${escHtml(currentQ.explanation)}`;
+  document.getElementById('submit-btn').classList.add('hidden');
+  document.getElementById('next-btn').classList.remove('hidden');
+  answered = true;
+}
+
+function submitAnswer() {
+  if (selectedType === 'dnd') submitDnD();
+  else if (selectedType === 'fitb') submitFitb();
+}
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function escHtml(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+</script>
+</body>
+</html>
